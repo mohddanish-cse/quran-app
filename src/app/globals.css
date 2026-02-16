@@ -3,18 +3,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* 1. DEFINE YOUR THEME (Fonts & Colors) */
 @theme {
-  /* Link the Next.js font variables to Tailwind classes */
-  --font-amiri: var(--font-amiri);
-  --font-lateef: var(--font-lateef);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
-  
-  /* Define the custom font family utilities */
-  --font-family-amiri: var(--font-amiri), serif;
-  --font-family-indopak: var(--font-lateef), serif;
+  /* --- 1. FONTS --- */
+  /* This creates the utility class "font-quran" mapped to your Uthmani variable */
+  --font-quran: var(--font-uthmani), serif;
 
-  /* Map Tailwind colors to our CSS variables */
+  /* This creates the utility class "font-indopak" mapped to your IndoPak variable */
+  --font-indopak: var(--font-indopak), serif;
+
+  /* Standard Sans Font */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
+
+  /* --- 2. COLORS --- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
@@ -38,7 +38,7 @@
   --radius: 0.625rem;
 }
 
-/* 2. DEFINE THE VARIABLES (Shadcn + Our Dark Mode Overrides) */
+/* --- 3. CSS VARIABLES --- */
 :root {
   --background: 0 0% 100%;
   --foreground: 222.2 84% 4.9%;
@@ -60,64 +60,36 @@
   --input: 214.3 31.8% 91.4%;
   --ring: 222.2 84% 4.9%;
   --radius: 0.5rem;
-  
-  /* Helper for fonts */
-  --font-amiri: "Amiri", serif;
-  --font-lateef: "Lateef", serif;
 }
 
-/* DARK MODE (The "Vibe" Layer) */
+/* DARK MODE */
 .dark {
-  /* Slate 950 Background (Deep Blue/Black) */
   --background: 222.2 84% 4.9%; 
   --foreground: 210 40% 98%;
-  
-  /* Slate 900 for Cards */
   --card: 222.2 84% 4.9%;
   --card-foreground: 210 40% 98%;
-  
   --popover: 222.2 84% 4.9%;
   --popover-foreground: 210 40% 98%;
-  
   --primary: 210 40% 98%;
   --primary-foreground: 222.2 47.4% 11.2%;
-  
   --secondary: 217.2 32.6% 17.5%;
   --secondary-foreground: 210 40% 98%;
-  
   --muted: 217.2 32.6% 17.5%;
   --muted-foreground: 215 20.2% 65.1%;
-  
   --accent: 217.2 32.6% 17.5%;
   --accent-foreground: 210 40% 98%;
-  
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
-  
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
   --ring: 212.7 26.8% 83.9%;
 }
 
-/* 3. BASE STYLES */
 @layer base {
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground antialiased;
-  }
-  
-  /* Helper for IndoPak Font styling */
-  .font-indopak {
-    font-family: var(--font-family-indopak);
-  }
-  .font-amiri {
-    font-family: var(--font-family-amiri);
-  }
-  
-  /* Mobile Safari Safe Area */
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
   }
 }

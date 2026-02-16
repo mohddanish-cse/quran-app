@@ -56,7 +56,7 @@ export function SearchCommand({ open, setOpen, surahs = [] }: SearchCommandProps
                                 key={surah.id}
                                 value={`${surah.id} ${surah.name_simple} ${surah.name_arabic}`}
                                 onSelect={() => {
-                                    runCommand(() => router.push(`/surah/${surah.id}`));
+                                    runCommand(() => router.push(`/${surah.id}`));
                                 }}
                                 className="flex items-center justify-between px-4 py-3 aria-selected:bg-emerald-900/20 aria-selected:text-emerald-400 cursor-pointer"
                             >
@@ -66,7 +66,7 @@ export function SearchCommand({ open, setOpen, surahs = [] }: SearchCommandProps
                                     </span>
                                     <span className="font-medium text-slate-200">{surah.name_simple}</span>
                                 </div>
-                                <span className="font-amiri text-lg text-slate-500 opacity-50">
+                                <span className="font-(family-name:--font-uthmani) text-lg text-slate-500 opacity-50">
                                     {surah.name_arabic}
                                 </span>
                             </CommandItem>
